@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Tarjeta Navideña</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <!-- ARBOL IZQUIERDO -->
+    <div class="arbol-izquierdo">🎄</div>
+
+    <!-- ARBOL DERECHO -->
+    <div class="arbol-derecho">🎄</div>
+
+    <!-- LUCES NAVIDEÑAS -->
+    <div class="luces">
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+        <span>●</span>
+    </div>
+
+    <!-- NIEVE -->
+    <div id="nieve"></div>
+
+    <!-- TARJETA PRINCIPAL -->
+    <main class="tarjeta">
+
+        <div class="estrellas">✨ ❄️ ✨</div>
+
+        <h1>¡Feliz Navidad!</h1>
+
+        <h2>Una sorpresa especial para ti ❤️</h2>
+
+        <!-- DESTINATARIO -->
+        <section class="seccion">
+
+            <label for="destinatario">
+                ¿A quién va dirigida?
+            </label>
+
+            <input
+                type="text"
+                id="destinatario"
+                placeholder="Escribe su nombre..."
+            >
+
+            <p id="nombreMostrado">
+                Para alguien especial ❤️
+            </p>
+
+        </section>
+
+        <!-- FOTOGRAFIA CENTRAL -->
+        <div class="imagen-contenedor">
+
+            <img
+                id="imagen"
+                alt="Fotografía navideña"
+            >
+
+            <div id="textoImagen">
+                📷 Coloca aquí tu fotografía
+            </div>
+
+        </div>
+
+        <label class="archivo">
+            📸 Elegir fotografía
+
+            <input
+                type="file"
+                id="subirImagen"
+                accept="image/*"
+            >
+        </label>
+
+        <!-- DESEOS NAVIDEÑOS -->
+        <section class="seccion">
+
+            <h3>🎄 Mis deseos para ti 🎄</h3>
+
+            <textarea
+                id="deseos"
+                placeholder="Escribe tus deseos navideños..."
+            ></textarea>
+
+            <button onclick="mostrarDeseos()">
+                Guardar mis deseos ❤️
+            </button>
+
+            <div id="deseosFinales"></div>
+
+        </section>
+
+        <!-- MUSICA -->
+        <section class="seccion musica">
+
+            <h3>🎵 Música navideña</h3>
+
+            <label class="archivo">
+                🎶 Elegir canción MP3
+
+                <input
+                    type="file"
+                    id="subirMusica"
+                    accept="audio/*"
+                >
+            </label>
+
+            <audio id="audio" controls>
+            </audio>
+
+        </section>
+
+        <!-- REGALO SORPRESA -->
+        <section class="regalo">
+
+            <h2>🎁 Tengo una sorpresa para ti</h2>
+
+            <div id="caja" class="caja">
+                🎁
+            </div>
+
+            <button onclick="abrirRegalo()">
+                Abrir mi regalo
+            </button>
+
+            <div id="sorpresa">
+
+                <h2>❤️ ¡Feliz Navidad! ❤️</h2>
+
+                <p>
+                    Que la magia de esta Navidad
+                    llene tu vida de amor,
+                    alegría, salud y esperanza.
+
+                    Que nunca falten motivos
+                    para sonreír y compartir.
+                </p>
+
+                <h1>🎄✨🎅</h1>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAJE FINAL -->
+        <div class="final">
+            ⭐ Que todos tus deseos se hagan realidad ⭐
+        </div>
+
+    </main>
+
+    <footer>
+        Hecho con mucho cariño ❤️ | Navidad 2026
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>

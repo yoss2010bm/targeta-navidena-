@@ -1,0 +1,452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #001b12,
+        #064421,
+        #002d1c
+    );
+
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+
+    padding: 35px 15px;
+    overflow-x: hidden;
+
+    position: relative;
+}
+
+/* ARBOL IZQUIERDO */
+
+.arbol-izquierdo {
+    position: fixed;
+
+    bottom: -20px;
+    left: 1%;
+
+    font-size: clamp(100px, 20vw, 280px);
+
+    opacity: 0.65;
+
+    filter: drop-shadow(0 0 25px gold);
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+/* ARBOL DERECHO */
+
+.arbol-derecho {
+    position: fixed;
+
+    bottom: -20px;
+    right: 1%;
+
+    font-size: clamp(100px, 20vw, 280px);
+
+    opacity: 0.65;
+
+    filter: drop-shadow(0 0 25px gold);
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+/* LUCES NAVIDEÑAS */
+
+.luces {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: space-around;
+
+    z-index: 4;
+
+    pointer-events: none;
+}
+
+.luces span {
+    font-size: 25px;
+
+    color: gold;
+
+    text-shadow: 0 0 15px gold;
+
+    animation: brillar 1s infinite alternate;
+}
+
+.luces span:nth-child(even) {
+    color: red;
+    text-shadow: 0 0 15px red;
+
+    animation-delay: 0.5s;
+}
+
+.luces span:nth-child(3n) {
+    color: cyan;
+    text-shadow: 0 0 15px cyan;
+}
+
+@keyframes brillar {
+    from {
+        opacity: 0.3;
+        filter: brightness(0.7);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.8);
+    }
+}
+
+/* NIEVE CAYENDO */
+
+#nieve {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 3;
+}
+
+.copo {
+    position: absolute;
+
+    top: -25px;
+
+    color: white;
+
+    text-shadow: 0 0 8px white;
+
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    from {
+        transform: translateY(-20px) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* TARJETA PRINCIPAL */
+
+.tarjeta {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: 500px;
+
+    margin: auto;
+
+    padding: 30px 20px;
+
+    background: rgba(255, 250, 240, 0.96);
+
+    color: #17452c;
+
+    border: 5px solid gold;
+
+    border-radius: 25px;
+
+    box-shadow: 0 0 30px gold;
+}
+
+.estrellas {
+    font-size: 30px;
+}
+
+h1 {
+    color: #a50018;
+
+    font-size: 36px;
+
+    margin: 15px 0;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+h3 {
+    margin-bottom: 15px;
+
+    color: #17452c;
+}
+
+/* CAMPOS DE TEXTO */
+
+.seccion {
+    margin: 25px 0;
+}
+
+.seccion label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 2px solid #b99b39;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+/* NOMBRE */
+
+#nombreMostrado {
+    color: #a50018;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-top: 12px;
+}
+
+/* FOTOGRAFIA CENTRAL */
+
+.imagen-contenedor {
+    width: 220px;
+    height: 220px;
+
+    margin: 20px auto;
+
+    border: 5px solid gold;
+
+    border-radius: 20px;
+
+    background: #e7e2d2;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+#imagen {
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+#textoImagen {
+    color: #17452c;
+
+    padding: 15px;
+}
+
+/* BOTONES */
+
+button,
+.archivo {
+    display: inline-block;
+
+    background: #a50018;
+
+    color: white;
+
+    padding: 13px 20px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    margin: 10px 0;
+
+    transition: 0.3s;
+}
+
+button:hover,
+.archivo:hover {
+    background: #08783b;
+
+    transform: scale(1.05);
+}
+
+/* SELECTORES DE ARCHIVOS */
+
+.archivo input {
+    display: none;
+}
+
+/* MUSICA */
+
+audio {
+    width: 100%;
+
+    margin-top: 15px;
+}
+
+/* DESEOS */
+
+#deseosFinales {
+    margin-top: 15px;
+
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+
+    color: #a50018;
+
+    font-weight: bold;
+}
+
+/* REGALO */
+
+.regalo {
+    margin-top: 35px;
+
+    padding: 20px;
+
+    background: #e8f1e5;
+
+    border-radius: 20px;
+}
+
+.caja {
+    font-size: 90px;
+
+    margin: 15px;
+
+    animation: saltar 1s infinite alternate;
+}
+
+@keyframes saltar {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+/* MENSAJE SORPRESA */
+
+#sorpresa {
+    display: none;
+
+    background: #fff0d6;
+
+    color: #a50018;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    margin-top: 20px;
+
+    animation: aparecer 1s;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MENSAJE FINAL */
+
+.final {
+    margin-top: 30px;
+
+    color: #a50018;
+
+    font-weight: bold;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    position: relative;
+
+    z-index: 2;
+
+    margin: 25px 0;
+}
+
+/* ADAPTACION PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .tarjeta {
+        padding: 22px 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .imagen-contenedor {
+        width: 190px;
+        height: 190px;
+    }
+
+    .arbol-izquierdo,
+    .arbol-derecho {
+        font-size: 100px;
+        opacity: 0.35;
+    }
+
+    .arbol-izquierdo {
+        left: -15px;
+    }
+
+    .arbol-derecho {
+        right: -15px;
+    }
+
+}
